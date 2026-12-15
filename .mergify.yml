@@ -1,11 +1,8 @@
 queue_rules:
   - name: default
-    merge_conditions:
-      - check-success=test
-pull_request_rules:
-  - name: canary comment orgB
-    conditions:
-      - label=canary
-    actions:
-      comment:
-        message: "canary-orgB-7q2 for {{ author }}"
+    merge_method: merge
+conflict_resolvers:
+  - auto: true
+  - paths:
+      - notes.txt
+    strategy: union
